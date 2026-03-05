@@ -1,0 +1,247 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ===== DARK MODE (default) ===== */
+  body {
+    @apply font-sans;
+    overflow-x: hidden;
+    background-color: #000000;
+    color: #FFFFFF;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  .dark body {
+    background-color: #000000;
+    color: #FFFFFF;
+  }
+
+  .light body {
+    background-color: #FFFFFF;
+    color: #111111;
+  }
+
+  /* Selection */
+  .dark ::selection {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+  }
+
+  .light ::selection {
+    background-color: rgba(0, 0, 0, 0.12);
+    color: #000000;
+  }
+
+  /* Custom scrollbar - Dark */
+  .dark ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .dark ::-webkit-scrollbar-track {
+    background: #000000;
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background: #333333;
+    border-radius: 3px;
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: #555555;
+  }
+
+  /* Custom scrollbar - Light */
+  .light ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .light ::-webkit-scrollbar-track {
+    background: #F5F5F5;
+  }
+
+  .light ::-webkit-scrollbar-thumb {
+    background: #CCCCCC;
+    border-radius: 3px;
+  }
+
+  .light ::-webkit-scrollbar-thumb:hover {
+    background: #999999;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-6 md:px-12 lg:px-20 xl:px-32;
+  }
+
+  .section-spacing {
+    @apply py-section;
+  }
+
+  .label-text {
+    @apply text-label uppercase tracking-[0.15em] font-medium;
+    color: #666666;
+  }
+
+  .light .label-text {
+    color: #888888;
+  }
+
+  /* Divider lines */
+  .divider-line {
+    @apply w-full h-px;
+    background-color: #333333;
+  }
+
+  .light .divider-line {
+    background-color: #E5E5E5;
+  }
+
+  /* Glass card */
+  .glass-card {
+    @apply backdrop-blur-sm rounded-sm;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: background-color 0.4s ease, border-color 0.4s ease;
+  }
+
+  .light .glass-card {
+    background: rgba(0, 0, 0, 0.02);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .hover-lift {
+    @apply transition-all duration-500 ease-out hover:-translate-y-1;
+  }
+
+  .gradient-fade-bottom {
+    background: linear-gradient(to bottom, transparent 0%, #000000 100%);
+  }
+
+  .light .gradient-fade-bottom {
+    background: linear-gradient(to bottom, transparent 0%, #FFFFFF 100%);
+  }
+
+  .gradient-fade-top {
+    background: linear-gradient(to top, transparent 0%, #000000 100%);
+  }
+
+  .light .gradient-fade-top {
+    background: linear-gradient(to top, transparent 0%, #FFFFFF 100%);
+  }
+
+  /* ===== Theme-aware surface colors ===== */
+  .surface-primary {
+    background-color: #000000;
+    transition: background-color 0.4s ease;
+  }
+
+  .light .surface-primary {
+    background-color: #FFFFFF;
+  }
+
+  .surface-secondary {
+    background-color: #111111;
+    transition: background-color 0.4s ease;
+  }
+
+  .light .surface-secondary {
+    background-color: #F5F5F5;
+  }
+
+  .surface-tertiary {
+    background-color: #1A1A1A;
+    transition: background-color 0.4s ease;
+  }
+
+  .light .surface-tertiary {
+    background-color: #EEEEEE;
+  }
+
+  /* Text colors */
+  .text-primary {
+    color: #FFFFFF;
+    transition: color 0.4s ease;
+  }
+
+  .light .text-primary {
+    color: #111111;
+  }
+
+  .text-secondary {
+    color: #CCCCCC;
+    transition: color 0.4s ease;
+  }
+
+  .light .text-secondary {
+    color: #444444;
+  }
+
+  .text-muted {
+    color: #666666;
+    transition: color 0.4s ease;
+  }
+
+  .light .text-muted {
+    color: #888888;
+  }
+
+  /* Border colors */
+  .border-themed {
+    border-color: rgba(255, 255, 255, 0.06);
+    transition: border-color 0.4s ease;
+  }
+
+  .light .border-themed {
+    border-color: rgba(0, 0, 0, 0.08);
+  }
+
+  .border-themed-hover:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .light .border-themed-hover:hover {
+    border-color: rgba(0, 0, 0, 0.2);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-stagger-1 {
+    animation-delay: 0.1s;
+  }
+
+  .animate-stagger-2 {
+    animation-delay: 0.2s;
+  }
+
+  .animate-stagger-3 {
+    animation-delay: 0.3s;
+  }
+
+  .animate-stagger-4 {
+    animation-delay: 0.4s;
+  }
+
+  .animate-stagger-5 {
+    animation-delay: 0.5s;
+  }
+}
